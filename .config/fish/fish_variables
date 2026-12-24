@@ -1,6 +1,6 @@
 # This file contains fish universal variable definitions.
 # VERSION: 3.0
-SETUVAR __fish_initialized:3800
+SETUVAR __fish_initialized:4300
 SETUVAR fish_color_autosuggestion:626A73
 SETUVAR fish_color_cancel:\x2d\x2dreverse
 SETUVAR fish_color_command:cyan
@@ -20,20 +20,15 @@ SETUVAR fish_color_option:yellow
 SETUVAR fish_color_param:blue
 SETUVAR fish_color_quote:green
 SETUVAR fish_color_redirection:bryellow
-SETUVAR fish_color_search_match:white\x1e\x2d\x2dbackground\x3dbrblack
 SETUVAR fish_color_selection:\x2d\x2dreverse
 SETUVAR fish_color_status:red
 SETUVAR fish_color_user:yellow
 SETUVAR fish_color_valid_path:\x2d\x2dunderline
 SETUVAR fish_greeting:\x1d
-SETUVAR fish_key_bindings:fish_vi_key_bindings
-SETUVAR fish_pager_color_background:\x1d
+SETUVAR fish_key_bindings:fish_default_key_bindings
 SETUVAR fish_pager_color_completion:normal
 SETUVAR fish_pager_color_description:bryellow
 SETUVAR fish_pager_color_prefix:normal\x1e\x2d\x2dbold
 SETUVAR fish_pager_color_progress:brwhite\x1e\x2d\x2dbackground\x3dcyan
 SETUVAR fish_pager_color_selected_background:\x2d\x2dbackground\x3dbrblack
-SETUVAR fish_pager_color_selected_completion:\x1d
-SETUVAR fish_pager_color_selected_description:\x1d
-SETUVAR fish_pager_color_selected_prefix:\x1d
-SETUVAR fish_user_paths:/home/long/\x2elocal/bin
+SETUVAR fish_user_paths:/home/long/app/flutter/bin\x1e/home/long/\x2elocal/bin

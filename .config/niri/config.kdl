@@ -7,9 +7,12 @@
 input {
     keyboard {
         xkb {
-            layout "ylpoonlg/us,us"
-            variant "dvorak-lg,basic"
-            options "caps:escape"
+            // Leave blank to use layout set in localed, e.g.:
+            // $ localectl set-x11-keymap "ylpoonlg/us,us" "" "dvorak-lg,basic" "caps:escape"
+
+            // layout "ylpoonlg/us,us"
+            // variant "dvorak-lg,basic"
+            // options "caps:escape"
         }
 
         numlock                     // Enable numlock on startup

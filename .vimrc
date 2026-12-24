@@ -1,56 +1,3 @@
-" vim-bootstrap 2023-03-09 15:54:29
-
-"*****************************************************************************
-"" Vim-Plug core
-"*****************************************************************************
-let vimplug_exists=expand('~/.vim/autoload/plug.vim')
-if has('win32')&&!has('win64')
-  let curl_exists=expand('C:\Windows\Sysnative\curl.exe')
-else
-  let curl_exists=expand('curl')
-endif
-
-let g:vim_bootstrap_langs = "c,haskell,html,javascript,lua,perl,php,python,rust,typescript"
-let g:vim_bootstrap_editor = "vim"				" nvim or vim
-let g:vim_bootstrap_theme = "molokai"
-let g:vim_bootstrap_frams = "vuejs"
-
-if !filereadable(vimplug_exists)
-  if !executable(curl_exists)
-    echoerr "You have to install curl or first install vim-plug yourself!"
-    execute "q!"
-  endif
-  echo "Installing Vim-Plug..."
-  echo ""
-  silent exec "!"curl_exists" -fLo " . shellescape(vimplug_exists) . " --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim"
-  let g:not_finish_vimplug = "yes"
-
-  autocmd VimEnter * PlugInstall
-endif
-
-
-"*****************************************************************************
-"" Plug install packages
-"*****************************************************************************
-" Required:
-call plug#begin(expand('~/.vim/plugged'))
-
-" Colorschemes
-Plug 'Luxed/ayu-vim'
-
-Plug 'itchyny/lightline.vim'
-
-" Assembly
-Plug 'alisdair/vim-armasm'
-
-" Completion
-Plug 'maralla/completor.vim'
-
-call plug#end()
-
-" Required:
-filetype plugin indent on
-
 "*****************************************************************************
 "" Basic Setup
 "*****************************************************************************"
@@ -63,6 +10,7 @@ set backspace=indent,eol,start
 "" Tabs. May be overridden by autocmd rules
 set expandtab
 set smarttab
+set smartindent
 set linebreak
 set nowrap
 set tabstop=4
@@ -85,15 +33,16 @@ set undodir=~/.vim/undodir
 set history=512
 
 set number
+set relativenumber
 set laststatus=2
-set showtabline=2
+set showtabline=1
 set cursorline
+set modeline
 set noshowmode
-set nomodeline
+set showmatch
 
 syntax on
 set termguicolors
-set term=kitty
 
 set mouse=a
 set splitright
@@ -106,46 +55,24 @@ set wildmenu
 "" Styles
 "*****************************************************************************
 
-let g:ayucolor="dark"
-colorscheme ayu
+colorscheme koehler
 
 highlight Normal guibg=NONE ctermbg=NONE
-highlight EndOfBuffer guibg=NONE cterm=NONE
-highlight NonText guibg=NONE cterm=NONE
-highlight SpecialKey guibg=NONE cterm=NONE
-highlight LineNr guibg=NONE cterm=NONE
-highlight CursorLine guibg=NONE cterm=NONE
-highlight CursorLineNr guibg=NONE cterm=NONE
+highlight NonText guibg=NONE ctermbg=NONE
+highlight LineNr guibg=NONE guifg=#555555 ctermbg=NONE
+highlight CursorLine guibg=#0a0a0a ctermbg=black
+highlight CursorLineNr guibg=#0a0a0a ctermbg=black
 highlight ErrorMsg guibg=NONE cterm=NONE
-
-
-"*****************************************************************************
-"" Abbreviations
-"*****************************************************************************
-"" no one is really happy until you have this shortcuts
-cnoreabbrev W! w!
-cnoreabbrev Q! q!
-cnoreabbrev Qall! qall!
-cnoreabbrev Wq wq
-cnoreabbrev Wa wa
-cnoreabbrev wQ wq
-cnoreabbrev WQ wq
-cnoreabbrev W w
-cnoreabbrev Q q
-cnoreabbrev Qall qall
-
-
-"*****************************************************************************
-"" Commands
-"*****************************************************************************
-
-" remove trailing whitespaces
-command! FixWhitespace :%s/\s\+$//e
-
+highlight ModeMsg guibg=NONE guifg=white ctermbg=NONE
+highlight StatusLine guibg=black guifg=white
+highlight EndOfBuffer guibg=NONE ctermbg=NONE
 
 "*****************************************************************************
 "" Mappings
 "*****************************************************************************
+
+let g:mapleader = ' '
+let g:maplocalleader = '\\'
 
 " Search mappings: These will make it so that going to the next one in a
 " search will center on the line it's found in.
@@ -153,9 +80,14 @@ nnoremap n nzzzv
 nnoremap N Nzzzv
 
 "" Tabs
-nnoremap <Tab> gt
-nnoremap <S-Tab> gT
-nnoremap <silent> <C-n> :tabnew<CR>
+nnoremap <leader>Tc :tabnew<CR>
+nnoremap <leader>Tn :tabnext<CR>
+nnoremap <leader>Tp :tabprev<CR>
+
+"" Buffers
+nnoremap <leader>bn :bnext<CR>
+nnoremap <leader>bp :bprev<CR>
+nnoremap <leader>bd :bdelete<CR>
 
 noremap H ^
 noremap L $
@@ -168,7 +100,6 @@ endif
 noremap YY "+y<CR>
 noremap <leader>p "+gP<CR>
 noremap XX "+x<CR>
-
 
 "" Clean search (highlight)
 nnoremap <silent> <leader><space> :noh<cr>
@@ -190,27 +121,31 @@ vmap L $
 vnoremap J :m '>+1<CR>gv=gv
 vnoremap K :m '<-2<CR>gv=gv
 
+"*****************************************************************************
+"" Abbreviations
+"*****************************************************************************
+cnoreabbrev W! w!
+cnoreabbrev Q! q!
+cnoreabbrev Qall! qall!
+cnoreabbrev Wq wq
+cnoreabbrev Wa wa
+cnoreabbrev wQ wq
+cnoreabbrev WQ wq
+cnoreabbrev W w
+cnoreabbrev Q q
+cnoreabbrev Qall qall
 
 "*****************************************************************************
-"" Language Specifics
+"" Commands
+"*****************************************************************************
+
+" remove trailing whitespaces
+command! FixWhitespace :%s/\s\+$//e
+
+"*****************************************************************************
+"" Other
 "*****************************************************************************
 
 " ARM ASM
 autocmd BufRead,BufNewFile *.s set filetype=armasm
 autocmd FileType armasm setlocal tabstop=2
-
-"*****************************************************************************
-"" Custom configs
-"*****************************************************************************
-
-" LightLine
-let g:lightline = {
-      \ 'colorscheme': 'ayu_dark',
-      \ }
-
-" Completor
-let g:completor_complete_options = 'menuone,noselect,preview'
-inoremap <C-j> <C-n>
-inoremap <C-k> <C-p>
-inoremap <expr> <CR> pumvisible() ? "\<C-y>" : "\<CR>"
-autocmd InsertCharPre * call completor#do('complete')

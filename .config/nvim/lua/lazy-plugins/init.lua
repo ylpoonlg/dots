@@ -46,15 +46,4 @@ return {
             vim.api.nvim_set_hl(0, "VirtColumn", { link="ColorColumn" })
         end,
     },
-    {
-        "knubie/vim-kitty-navigator",
-        config = function ()
-            local opts = { noremap = true, silent = true }
-
-            vim.keymap.set("n", "<C-A-h>", ":KittyNavigateLeft<CR>", opts)
-            vim.keymap.set("n", "<C-A-j>", ":KittyNavigateDown<CR>", opts)
-            vim.keymap.set("n", "<C-A-k>", ":KittyNavigateUp<CR>", opts)
-            vim.keymap.set("n", "<C-A-l>", ":KittyNavigateRight<CR>", opts)
-        end,
-    },
 }

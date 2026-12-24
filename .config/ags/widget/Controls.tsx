@@ -7,6 +7,9 @@ import AstalWp from "gi://AstalWp?version=0.1"
 import AstalNetwork from "gi://AstalNetwork?version=0.1"
 import { set } from "../../../../../usr/share/ags/js/gnim/src/util"
 
+const truncateString = (value: string, maxLen: number) => {
+    return (value.length > maxLen) ? value.substring(0, maxLen - 3) + "..." : value;
+}
 
 // Volume Controls
 const VolumeControls = () => {
@@ -35,6 +38,10 @@ const VolumeControls = () => {
     speakers.at(newDefault)?.set_is_default(true);
   };
 
+  const openVolumeSettings = () => {
+      execAsync("pwvucontrol");
+  };
+
   const curVolume = createPoll<number>(0, 500,
     (_) => {
       const wp = AstalWp.get_default();
@@ -51,15 +58,22 @@ const VolumeControls = () => {
   const sinkName = createPoll<string>("...", 500,
     (_) => {
       const wp = AstalWp.get_default();
-      return wp?.get_default_speaker()?.get_name() ?? "...";
+      const speaker = wp?.get_default_speaker();
+      return speaker?.get_name() ?? speaker?.get_description() ?? "Unknown Device";
     });
 
   return (
     <box class="volume-box" orientation={Gtk.Orientation.VERTICAL}>
       <centerbox>
-        <button $type="start" class="primary" label="󰓃" />
-        <label $type="center" class="title-1" label={sinkName} />
-        <button $type="end" class="fg" label=" " onClicked={setNextDevice} />
+        <button $type="start" class="primary" label="󰓃"
+                tooltipText="Advanced Settings"
+                cursor={Gdk.Cursor.new_from_name("pointer", null)}
+                onClicked={openVolumeSettings} />
+        <label $type="center" class="title-1" label={sinkName((val) => truncateString(val, 24))} tooltipText={sinkName} />
+        <button $type="end" class="fg" label=" "
+                tooltipText="Switch Device"
+                cursor={Gdk.Cursor.new_from_name("pointer", null)}
+                onClicked={setNextDevice} />
         </centerbox>
         <With value={curVolume}>
         { (vol) => (
@@ -110,7 +124,9 @@ const NetworkControls = () => {
           uuid: col[3],
         };
       });
-      const newItems = conns.filter((conn) => (conn.type.trim() != "loopback")).sort((a, b) => {
+      const newItems = conns.filter((conn) =>
+        (conn.type.trim() != "loopback" && conn.type.trim() != "bridge")
+      ).sort((a, b) => {
         // Sort by state (active first), then type (ethernet first), then name
         if (a.state == b.state) {
           if (a.type == b.type) return (a.name < b.name) ? -1 : 1;

@@ -20,6 +20,7 @@ return {
             vim.api.nvim_set_hl(0, "SignColumn", { bg="NONE" })
 
             vim.api.nvim_set_hl(0, "LineNr", { link="Comment" })
+            vim.api.nvim_set_hl(0, "CursorLine", { link="NormalFloat" })
         end,
     },
     {

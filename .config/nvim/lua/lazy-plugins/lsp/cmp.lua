@@ -55,11 +55,14 @@ return {
                 },
                 window = {
                     completion = cmp.config.window.bordered({
+                        border = 'rounded',
                         col_offset   = -3,
                         side_padding = 1,
                         winhighlight = "Normal:Type,FloatBorder:Tag",
                     }),
-                    documentation = cmp.config.window.bordered(),
+                    documentation = cmp.config.window.bordered({
+                        border = 'rounded',
+                    }),
                 },
             })
 
